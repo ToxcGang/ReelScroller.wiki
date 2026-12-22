@@ -1,58 +1,47 @@
 # Installation
 
-ReelScroller is currently distributed as a **temporary developer add-on**. Temporary add-ons are removed when Firefox closes and must be reloaded each session.
+Reel Scroller is available as a signed Firefox add-on. The recommended installation stays installed after browser restarts. Temporary installations are only needed for development or testing unsigned builds.
 
 ---
 
 ## Requirements
 
-| Requirement | Version |
-|-------------|---------|
+| Browser | Version |
+|---------|---------|
 | Firefox (desktop) | 140.0 or later |
-| Firefox for Android | 142.0 or later |
+| LibreWolf | Based on Firefox 140.0 or later |
+| Firefox for Android | 142.0 or later (listed by Mozilla) |
+
+## Install from Mozilla Add-ons (recommended)
+
+1. Open [Reel Scroller on Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/reel-scroller/).
+2. Select **Add to Firefox** and confirm installation.
+3. Refresh any open Instagram tabs, then visit [Instagram Reels](https://www.instagram.com/reels/).
+
+## Install the signed XPI manually (desktop)
+
+Download the Mozilla-signed XPI from the [latest GitHub release](https://github.com/ToxcGang/ReelScroller/releases/latest). Open it in Firefox or LibreWolf and confirm installation. Do not confuse it with the unsigned ZIP intended for temporary testing.
 
 ---
 
-## Steps
+## Try an unsigned build (desktop development)
 
-### 1. Get the source code
+1. Download the packaged unsigned ZIP from [GitHub Releases](https://github.com/ToxcGang/ReelScroller/releases), or clone the repository:
 
-Download or clone the repository:
+   ```bash
+   git clone https://github.com/ToxcGang/ReelScroller.git
+   ```
 
-```bash
-git clone https://github.com/ToxcGang/ReelScroller.git
-```
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and select the packaged ZIP or the checkout's `manifest.json`.
+4. Refresh open Instagram tabs.
 
-Or download the ZIP from the [GitHub releases page](https://github.com/ToxcGang/ReelScroller/releases) and extract it.
-
-### 2. Open the Firefox debugging page
-
-In your Firefox address bar, navigate to:
-
-```
-about:debugging#/runtime/this-firefox
-```
-
-### 3. Load the temporary add-on
-
-1. Click **Load Temporary Add-on…**
-2. In the file picker, navigate to the project folder.
-3. Select **`manifest.json`** and click Open.
-
-The extension will appear in the list with a **Reload** and **Remove** button.
-
-### 4. Open Instagram Reels
-
-Navigate to `https://www.instagram.com/reels/`. The extension starts enabled by default and the **ON** badge will appear on the toolbar icon.
-
----
+Temporary add-ons are removed on restart. There is no need to disable extension signing or change privacy settings.
 
 ## After editing code
 
-Temporary add-ons are not hot-reloaded. After changing any source file:
-
 1. Return to `about:debugging#/runtime/this-firefox`.
 2. Click **Reload** next to Reel Scroller.
-3. Refresh any Instagram tabs that were already open.
+3. Refresh any open Instagram tabs.
 
-> **Tip:** Tabs opened before the extension was loaded will not have the content script injected. Always refresh them after (re)loading the extension.
+See [Usage](Usage) for the player controls and [the README](https://github.com/ToxcGang/ReelScroller#readme) for current troubleshooting guidance.
