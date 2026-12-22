@@ -4,39 +4,34 @@
 
 ## Basic use
 
-Once the extension is loaded and you are on Instagram Reels, it works automatically:
+1. Open [Instagram Reels](https://www.instagram.com/reels/) in your browser.
+2. Look for the small Reel Scroller player at the bottom of the video.
+3. **Auto** defaults to on for a new installation. With Auto on, the extension advances after the active Reel ends and attempts to skip ads identified by visible English labels.
+4. Turn Auto off to keep Instagram's normal looping behavior.
 
-1. Open `https://www.instagram.com/reels/` in Firefox.
-2. The extension starts **enabled** — the toolbar badge shows **ON**.
-3. When a Reel finishes playing, the page scrolls to the next one.
-4. Sponsored Reels are skipped automatically.
+## Controls
 
-No configuration is required.
+| Control | Action |
+|---------|--------|
+| On-screen **Auto** switch | Enable or disable automatic scrolling and ad skipping |
+| Toolbar button | Toggle the same Auto setting across tabs; the badge indicates when it is enabled |
+| `Ctrl+Shift+8` (top row, desktop) | Toggle Auto while viewing a Reel |
+| Seek bar | Click or drag to seek, or focus it and use the arrow keys |
 
----
+The seek bar works even with Auto off and needs a finite video duration. The keyboard shortcut does not override typing in editable fields; browser or OS shortcuts may take priority.
 
-## Toolbar toggle
+## Scope and limitations
 
-| Action | Result |
-|--------|--------|
-| Click toolbar button (when ON) | Disables auto-scroll; badge disappears |
-| Click toolbar button (when OFF) | Enables auto-scroll; badge shows **ON** |
+The player and automatic actions operate on visible Instagram Reel pages (`/reels/` and `/reel/`). A standalone Reel without a next video cannot advance. Instagram and browser autoplay settings still determine whether a video plays.
 
-The toggle applies **globally** — it affects all open Instagram tabs immediately without requiring a page refresh.
-
----
-
-## Scope
-
-The content script only attaches scrolling behaviour on these URL paths:
-
-- `instagram.com/reels/`
-- `instagram.com/reel/`
-
-Visiting other Instagram pages (your feed, profile, DMs, etc.) will not trigger any extension behaviour.
-
----
+Ad detection relies on English labels associated with the active Reel, not network blocking. Other languages or layout changes may affect detection.
 
 ## Preference persistence
 
-Your last toggle state is saved in Firefox extension storage. It will be restored the next time you open Firefox and load the extension. If no preference has been saved yet, the extension defaults to **enabled**.
+Your Auto setting is stored locally in extension storage and shared across tabs. It persists across browser restarts when using the signed installation.
+
+## Troubleshooting
+
+Refresh open Instagram tabs after installing or updating. With Auto on, right-click Auto to display local diagnostics. Right-click again to close them. When reporting a missed ad skip, share only the relevant Now or Previous diagnostic entry, not your entire Instagram page.
+
+See the [README](https://github.com/ToxcGang/ReelScroller#readme) for current detection details and limitations.
